@@ -208,7 +208,6 @@ html:not([data-platform="darwin"]) .sidebar-top { padding-left: 12px; }
 .mosaic-grid { display: grid; grid-template-columns: 1fr 1fr; }
 .mosaic-glyph { display: grid; place-items: center; background: linear-gradient(135deg, #1c6b45, #08190f); color: var(--text); }
 .setlist-item .mosaic-glyph svg { width: 20px; height: 20px; }
-.mosaic-oeuvre { background: radial-gradient(circle at 30% 25%, #1f7a4e, #04110a 75%); }
 
 /* ------------------------------------------------------------ main panel */
 

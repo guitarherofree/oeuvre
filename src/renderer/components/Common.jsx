@@ -1,13 +1,34 @@
 import { initials, tileHue } from '../lib/format.js';
 import { artUrl } from '../lib/player.js';
 
-/** Oeuvre's mark: a ring with a ligature, drawn so it scales cleanly. */
-export function LogoMark({ size = 28 }) {
+/** Oeuvre's mark: the Œ monogram on a staff, matching the app icon (drawn as paths, no fonts). */
+const MONO_O = 'M12.69,32.00 a12.75,12.75 0 1,0 25.50,0 a12.75,12.75 0 1,0 -25.50,0 Z M17.98,32.00 a7.47,7.47 0 1,1 14.94,0 a7.47,7.47 0 1,1 -14.94,0 Z';
+const MONO_E = 'M32.91,19.25 H51.31 V23.80 H38.19 V29.72 H48.39 V34.28 H38.19 V40.20 H51.31 V44.75 H32.91 Z';
+
+export function LogoMark({ size = 28, radius }) {
+  const rx = radius === undefined ? 14 : (radius / size) * 64;
+  const staff = size >= 40;
   return (
     <svg class="logo-mark" width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="32" r="32" fill="var(--accent)" />
-      <circle cx="32" cy="32" r="22.5" fill="none" stroke="var(--accent-ink)" stroke-width="3" opacity="0.18" />
-      <text x="32" y="44" text-anchor="middle" font-family="var(--font-mark)" font-size="34" font-weight="700" fill="var(--accent-ink)">Œ</text>
+      <defs>
+        <linearGradient id="lm-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#12261b" /><stop offset="1" stop-color="#030705" />
+        </linearGradient>
+        <linearGradient id="lm-mono" x1="0" y1="0" x2="0.4" y2="1">
+          <stop offset="0" stop-color="#9dffcb" /><stop offset="0.5" stop-color="var(--accent)" /><stop offset="1" stop-color="#139c58" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx={rx} fill="url(#lm-bg)" />
+      {staff ? (
+        <g stroke="var(--accent)" stroke-opacity="0.22" stroke-width="0.6">
+          {[22.3, 27.15, 32, 36.85, 41.7].map((y) => <line key={y} x1="4" y1={y} x2="60" y2={y} />)}
+        </g>
+      ) : null}
+      <g fill="url(#lm-mono)">
+        <path fill-rule="evenodd" d={MONO_O} />
+        <path d={MONO_E} />
+      </g>
+      <rect x="0.5" y="0.5" width="63" height="63" rx={Math.max(0, rx - 0.5)} fill="none" stroke="#fff" stroke-opacity="0.08" />
     </svg>
   );
 }
@@ -15,7 +36,7 @@ export function LogoMark({ size = 28 }) {
 export function Logo() {
   return (
     <div class="logo">
-      <LogoMark size={30} />
+      <LogoMark size={30} radius={8} />
       <span class="logo-word">Oeuvre</span>
     </div>
   );

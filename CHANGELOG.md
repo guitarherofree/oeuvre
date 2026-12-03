@@ -2,6 +2,11 @@
 
 Each `## <version>` section becomes the release notes Oeuvre shows in **Check for Updates…**.
 
+## 1.5.0
+
+- New app icon: a green Œ monogram on a musical staff, drawn to stay sharp from the Dock down to Finder's smallest size.
+- The logo inside Oeuvre (sidebar, Oeuvre page, welcome screen) now matches the icon.
+
 ## 1.4.0
 
 - **Collection artwork**: click the square at the top of a project (or drop an image on it) to give the collection its own artwork. PNG, JPEG, HEIC and other common image types work. The artwork also appears in the sidebar; hover the square and click × to remove it.

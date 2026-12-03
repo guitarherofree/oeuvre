@@ -106,7 +106,7 @@ export function OeuvreView() {
     return (
       <div class="view">
         <div class="welcome">
-          <LogoMark size={88} />
+          <LogoMark size={96} radius={22} />
           <h1>Welcome to Oeuvre</h1>
           <p>Add the folders on your Mac where your music lives. Oeuvre plays MP3, AAC/M4A, WAV and FLAC files and never moves or changes them.</p>
           <button type="button" class="primary-btn" onClick={addSourceFolders}><FolderPlus size={18} /> Add Folder…</button>
@@ -125,7 +125,7 @@ export function OeuvreView() {
       <Header
         kind="Library"
         title="Oeuvre"
-        art={<div class="mosaic mosaic-glyph mosaic-oeuvre"><LogoMark size={128} /></div>}
+        art={<div class="mosaic"><LogoMark size={200} radius={6} /></div>}
         meta={
           <>
             <span>{plural(all.length, 'piece')}</span>

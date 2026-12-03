@@ -172,7 +172,7 @@ export function Sidebar() {
         </div>
         <NavItem
           active={r.view === 'oeuvre'}
-          icon={<LogoMark size={22} />}
+          icon={<LogoMark size={44} radius={6} />}
           label="Oeuvre"
           sub={plural(libraryPieces.value.length, 'piece')}
           playing={playingIn('oeuvre')}
