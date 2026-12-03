@@ -1,7 +1,7 @@
 # Generates Oeuvre app-icon concepts as SVG (1024×1024, macOS icon grid).
-# The shipped icon is concept C ("Staff monogram"): build/icon.svg.
+# The shipped icon is concept A ("Waveform O"): build/icon.svg.
 # To rebuild the app icon: python3 build/icon-concepts.py, then
-#   rsvg-convert -w 1024 -h 1024 C-staff.svg -o build/icon.png
+#   rsvg-convert -w 1024 -h 1024 A-waveform.svg -o build/icon.png
 #   python3 -c "from PIL import Image; Image.open('build/icon.png').save('build/icon.icns')"
 import math, random
 

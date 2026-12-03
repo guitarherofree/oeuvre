@@ -2,6 +2,11 @@
 
 Each `## <version>` section becomes the release notes Oeuvre shows in **Check for Updates…**.
 
+## 1.5.1
+
+- App icon changed to the waveform design: a ring of green waveform bars around a small Œ, on black.
+- The logo inside Oeuvre (sidebar, Oeuvre page, welcome screen) matches it.
+
 ## 1.5.0
 
 - New app icon: a green Œ monogram on a musical staff, drawn to stay sharp from the Dock down to Finder's smallest size.
